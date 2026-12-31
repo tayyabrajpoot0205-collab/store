@@ -1,1 +1,38 @@
 
+name: Static Website CI
+# Trigger the workflow
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+# Jobs to execute
+jobs:
+  build:
+    name: Validate Static Website
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Get repository code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      # Step 2: Check HTML files
+      - name: Validate HTML
+        run: |
+          echo "Checking HTML files..."
+          test -f index.html
+          echo "HTML file exists!"
+      # Step 3: Check CSS file
+      - name: Validate CSS
+        run: |
+          test -f style.css
+          echo "CSS file exists!"
+      # Step 4: Check JavaScript file
+      - name: Validate JavaScript
+        run: |
+          test -f script.js
+          echo "JavaScript file exists!"
+      # Step 5: CI completed
+      - name: CI Success
+        run: echo "Static website validation completed!"
