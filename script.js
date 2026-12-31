@@ -1,237 +1,359 @@
 
-/* ==================================
-   SHOPORA - PREMIUM STORE
-================================== */
+/* ==========================================
+   LUXORA - LUXURY ECOMMERCE STORE
+========================================== */
 
-// IMPORTANT: Apna WhatsApp number yahan dalein.
-// Format: country code + number, without + or spaces.
+// Change this to your own WhatsApp number.
+// Country code + phone number, without + or spaces.
 const WHATSAPP_NUMBER = "923001234567";
 
-// Product database
+// Product catalogue
 const products = [
   {
     id: 1,
-    name: "Classic Premium Watch",
+    name: "Signature Leather Bag",
     category: "Accessories",
-    price: 5500,
-    oldPrice: 7000,
-    rating: "★★★★★",
+    price: 12500,
+    oldPrice: 15000,
     badge: "BESTSELLER",
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
-    description: "A timeless watch with a premium design, elegant finish and everyday comfort."
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=85",
+    description: "An elegant everyday companion featuring a timeless silhouette and sophisticated detailing."
   },
   {
     id: 2,
-    name: "Urban Headphones",
-    category: "Electronics",
-    price: 8500,
-    oldPrice: 10500,
+    name: "Classic Gold Watch",
+    category: "Accessories",
+    price: 18500,
+    oldPrice: 22000,
+    badge: "EXCLUSIVE",
     rating: "★★★★★",
-    badge: "POPULAR",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
-    description: "Enjoy your favourite music with stylish headphones designed for everyday use."
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=85",
+    description: "A refined timepiece that brings understated elegance to every occasion."
   },
   {
     id: 3,
-    name: "Luxury Sneakers",
+    name: "Essential White Sneakers",
     category: "Fashion",
-    price: 6500,
-    oldPrice: 8000,
-    rating: "★★★★☆",
-    badge: "NEW",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
-    description: "Comfortable sneakers with a modern look for your daily lifestyle."
+    price: 8500,
+    oldPrice: 10500,
+    badge: "NEW ARRIVAL",
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=85",
+    description: "Modern everyday footwear with a clean silhouette and effortless styling."
   },
   {
     id: 4,
-    name: "Classic Backpack",
-    category: "Accessories",
-    price: 4200,
-    oldPrice: 5000,
-    rating: "★★★★★",
-    badge: "TRENDING",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
-    description: "A practical and stylish backpack with space for your everyday essentials."
+    name: "Modern Black Sunglasses",
+    category: "Fashion",
+    price: 4500,
+    oldPrice: 5500,
+    badge: "POPULAR",
+    rating: "★★★★☆",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=85",
+    description: "A versatile accessory designed to elevate your everyday appearance."
   },
   {
     id: 5,
-    name: "Premium Sunglasses",
-    category: "Fashion",
-    price: 2800,
-    oldPrice: 3500,
-    rating: "★★★★☆",
-    badge: "SALE",
-    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800",
-    description: "Complete your look with these stylish everyday sunglasses."
+    name: "Premium Camera",
+    category: "Lifestyle",
+    price: 45000,
+    oldPrice: 52000,
+    badge: "CURATED",
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=85",
+    description: "A beautifully designed camera for capturing life's special moments."
   },
   {
     id: 6,
-    name: "Modern Camera",
-    category: "Electronics",
-    price: 18500,
-    oldPrice: 22000,
+    name: "Minimalist Headphones",
+    category: "Lifestyle",
+    price: 9500,
+    oldPrice: 11500,
+    badge: "BESTSELLER",
     rating: "★★★★★",
-    badge: "PREMIUM",
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800",
-    description: "Capture memorable moments with this modern camera design."
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=85",
+    description: "Enjoy your music in style with a refined contemporary design."
   },
   {
     id: 7,
-    name: "Minimal Handbag",
-    category: "Fashion",
-    price: 4800,
-    oldPrice: 6000,
-    rating: "★★★★★",
-    badge: "NEW",
-    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",
-    description: "A sophisticated handbag that complements your everyday style."
+    name: "Luxury Backpack",
+    category: "Accessories",
+    price: 7800,
+    oldPrice: 9000,
+    badge: "NEW ARRIVAL",
+    rating: "★★★★☆",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=85",
+    description: "A functional and stylish essential for everyday adventures."
   },
   {
     id: 8,
-    name: "Wireless Earbuds",
-    category: "Electronics",
-    price: 3900,
-    oldPrice: 4800,
-    rating: "★★★★☆",
-    badge: "POPULAR",
-    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=800",
-    description: "Compact wireless earbuds for music and everyday convenience."
+    name: "Designer Fashion Edit",
+    category: "Fashion",
+    price: 11500,
+    oldPrice: 14000,
+    badge: "LIMITED EDIT",
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=85",
+    description: "A carefully selected fashion piece inspired by modern elegance."
   }
 ];
 
-// Store state
-let cart = [];
-let wishlist = [];
-let activeFilter = "All";
-let searchQuery = "";
-let wishlistOnly = false;
+/* ==========================================
+   STATE AND STORAGE
+========================================== */
 
-// DOM elements
-const grid = document.getElementById("product-grid");
-const cartDrawer = document.getElementById("cart-drawer");
-const overlay = document.getElementById("overlay");
-const modal = document.getElementById("product-modal");
-
-// Format Pakistani rupees
-function money(amount) {
-  return amount.toLocaleString("en-PK");
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
-// Display products
+let cart = readStorage("luxora_cart", []);
+let wishlist = readStorage("luxora_wishlist", []);
+
+let activeCategory = "All";
+let searchQuery = "";
+let wishlistMode = false;
+
+function saveState() {
+  localStorage.setItem("luxora_cart", JSON.stringify(cart));
+  localStorage.setItem("luxora_wishlist", JSON.stringify(wishlist));
+}
+
+function money(value) {
+  return Number(value).toLocaleString("en-PK");
+}
+
+const $ = id => document.getElementById(id);
+
+/* ==========================================
+   PRODUCT RENDERING
+========================================== */
+
 function renderProducts() {
-  let result = products.filter(product => {
-    const matchesCategory =
-      activeFilter === "All" ||
-      product.category === activeFilter;
+  let visible = products.filter(product => {
+    const categoryMatch =
+      activeCategory === "All" ||
+      product.category === activeCategory;
 
-    const matchesSearch =
-      product.name.toLowerCase().includes(searchQuery) ||
-      product.category.toLowerCase().includes(searchQuery);
+    const searchMatch =
+      (product.name + " " + product.category)
+      .toLowerCase()
+      .includes(searchQuery);
 
-    const matchesWishlist =
-      !wishlistOnly || wishlist.includes(product.id);
+    const wishlistMatch =
+      !wishlistMode || wishlist.includes(product.id);
 
-    return matchesCategory && matchesSearch && matchesWishlist;
+    return categoryMatch && searchMatch && wishlistMatch;
   });
 
-  const sort = document.getElementById("sort").value;
+  const sorting = $("sort-select").value;
 
-  if (sort === "low") {
-    result.sort((a, b) => a.price - b.price);
+  if (sorting === "low") {
+    visible.sort((a, b) => a.price - b.price);
+  } else if (sorting === "high") {
+    visible.sort((a, b) => b.price - a.price);
+  } else if (sorting === "name") {
+    visible.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  if (sort === "high") {
-    result.sort((a, b) => b.price - a.price);
-  }
+  $("result-count").textContent =
+    `${visible.length} PIECES`;
 
-  document.getElementById("product-total").textContent =
-    `${result.length} PRODUCTS`;
-
-  if (result.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-cart">
-        No products found.
-      </div>
-    `;
+  if (!visible.length) {
+    $("product-grid").innerHTML =
+      '<div class="no-products">No pieces found.</div>';
     return;
   }
 
-  grid.innerHTML = result.map(product => `
-    <article class="product-card">
+  $("product-grid").innerHTML = visible.map(product => {
+    const selected = wishlist.includes(product.id);
 
-      <div class="product-image"
-           onclick="openProduct(${product.id})">
+    return `
+      <article class="product-card">
 
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-        >
+        <div class="product-media"
+          onclick="openProduct(${product.id})">
 
-        <span class="product-badge">
-          ${product.badge}
-        </span>
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            loading="lazy"
+          >
 
-        <button
-          class="wish-btn ${wishlist.includes(product.id) ? "selected" : ""}"
-          onclick="event.stopPropagation(); toggleWishlist(${product.id})"
-          aria-label="Add to wishlist"
-        >
-          ${wishlist.includes(product.id) ? "♥" : "♡"}
-        </button>
+          <span class="product-label">
+            ${product.badge}
+          </span>
 
-      </div>
+          <button
+            class="wishlist-button ${selected ? "active" : ""}"
+            onclick="event.stopPropagation(); toggleWishlist(${product.id})"
+            aria-label="Toggle wishlist"
+          >
+            ${selected ? "♥" : "♡"}
+          </button>
 
-      <div class="product-info">
+          <button
+            class="quick-add"
+            onclick="event.stopPropagation(); addToCart(${product.id})"
+          >
+            ADD TO BAG +
+          </button>
 
-        <span class="product-category">
-          ${product.category}
-        </span>
-
-        <h3>${product.name}</h3>
-
-        <div class="product-rating">
-          ${product.rating}
         </div>
 
-        <div class="product-price">
-          Rs. ${money(product.price)}
-          <del>Rs. ${money(product.oldPrice)}</del>
+        <div class="product-info">
+
+          <span class="product-category">
+            ${product.category}
+          </span>
+
+          <h3>${product.name}</h3>
+
+          <div class="product-bottom">
+
+            <div class="product-price">
+              Rs. ${money(product.price)}
+              <del>Rs. ${money(product.oldPrice)}</del>
+            </div>
+
+            <span class="product-rating">
+              ${product.rating}
+            </span>
+
+          </div>
+
         </div>
 
-        <button
-          class="add-btn"
-          onclick="addToCart(${product.id})"
-        >
-          ADD TO BAG +
-        </button>
-
-      </div>
-    </article>
-  `).join("");
+      </article>
+    `;
+  }).join("");
 }
 
-// Add product to cart
+/* ==========================================
+   SHOP FILTERS
+========================================== */
+
+function selectCategory(category) {
+  activeCategory = category;
+  wishlistMode = false;
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === category
+    );
+  });
+
+  renderProducts();
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    selectCategory(button.dataset.category);
+  });
+});
+
+document.querySelectorAll(".collection-card").forEach(card => {
+  card.addEventListener("click", () => {
+    selectCategory(card.dataset.category);
+  });
+});
+
+$("sort-select").addEventListener("change", renderProducts);
+
+$("clear-filter").addEventListener("click", () => {
+  activeCategory = "All";
+  searchQuery = "";
+  wishlistMode = false;
+
+  $("search-input").value = "";
+
+  selectCategory("All");
+});
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+$("search-toggle").addEventListener("click", () => {
+  $("search-panel").classList.toggle("open");
+
+  if ($("search-panel").classList.contains("open")) {
+    $("search-input").focus();
+  }
+});
+
+$("search-close").addEventListener("click", () => {
+  $("search-panel").classList.remove("open");
+});
+
+$("search-input").addEventListener("input", event => {
+  searchQuery = event.target.value.toLowerCase().trim();
+  wishlistMode = false;
+  renderProducts();
+
+  $("shop").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+/* ==========================================
+   WISHLIST
+========================================== */
+
+function toggleWishlist(id) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(item => item !== id);
+  } else {
+    wishlist.push(id);
+  }
+
+  saveState();
+  updateHeader();
+  renderProducts();
+}
+
+$("wishlist-toggle").addEventListener("click", () => {
+  wishlistMode = !wishlistMode;
+
+  activeCategory = "All";
+  searchQuery = "";
+
+  $("search-input").value = "";
+
+  selectCategory("All");
+  renderProducts();
+
+  $("shop").scrollIntoView({ behavior: "smooth" });
+});
+
+/* ==========================================
+   SHOPPING CART
+========================================== */
+
 function addToCart(id) {
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
-    existing.quantity++;
+    existing.quantity += 1;
   } else {
-    cart.push({ id, quantity: 1 });
+    cart.push({
+      id,
+      quantity: 1
+    });
   }
 
+  saveState();
   updateCart();
   openCart();
 }
 
-// Remove product
-function removeFromCart(id) {
-  cart = cart.filter(item => item.id !== id);
-  updateCart();
-}
-
-// Change quantity
 function changeQuantity(id, amount) {
   const item = cart.find(item => item.id === id);
 
@@ -240,275 +362,270 @@ function changeQuantity(id, amount) {
   item.quantity += amount;
 
   if (item.quantity <= 0) {
-    removeFromCart(id);
-  } else {
-    updateCart();
+    cart = cart.filter(product => product.id !== id);
   }
+
+  saveState();
+  updateCart();
 }
 
-// Update shopping cart
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveState();
+  updateCart();
+}
+
+function updateHeader() {
+  const count = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  $("bag-count").textContent = count;
+  $("wishlist-count").textContent = wishlist.length;
+}
+
 function updateCart() {
-  const itemsContainer = document.getElementById("cart-items");
+  const content = $("cart-content");
 
-  let total = 0;
-  let count = 0;
-
-  if (cart.length === 0) {
-    itemsContainer.innerHTML = `
+  if (!cart.length) {
+    content.innerHTML = `
       <div class="empty-cart">
-        <h2>🛍</h2>
-        <p>Your shopping bag is empty.</p>
-        <p>Explore our collection and find something you love.</p>
+        Your bag is waiting<br>
+        for something beautiful.
       </div>
     `;
-  } else {
-    itemsContainer.innerHTML = cart.map(item => {
-      const product = products.find(p => p.id === item.id);
 
-      total += product.price * item.quantity;
-      count += item.quantity;
+    $("subtotal").textContent = "Rs. 0";
+    updateHeader();
+    return;
+  }
 
-      return `
-        <div class="cart-line">
+  let total = 0;
 
-          <img src="${product.image}" alt="${product.name}">
+  content.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
 
-          <div>
-            <h4>${product.name}</h4>
+    if (!product) return "";
 
-            <p>Rs. ${money(product.price)}</p>
+    const lineTotal = product.price * item.quantity;
+    total += lineTotal;
 
-            <div class="quantity">
+    return `
+      <div class="cart-item">
 
-              <button onclick="changeQuantity(${item.id}, -1)">−</button>
+        <img src="${product.image}" alt="${product.name}">
 
-              <span>${item.quantity}</span>
+        <div>
 
-              <button onclick="changeQuantity(${item.id}, 1)">+</button>
+          <h3>${product.name}</h3>
 
-              <button
-                class="remove-btn"
-                onclick="removeFromCart(${item.id})"
-              >
-                Remove
-              </button>
+          <div class="cart-item-price">
+            Rs. ${money(lineTotal)}
+          </div>
 
-            </div>
+          <div class="cart-controls">
+
+            <button
+              onclick="changeQuantity(${item.id}, -1)"
+              aria-label="Decrease quantity"
+            >−</button>
+
+            <span>${item.quantity}</span>
+
+            <button
+              onclick="changeQuantity(${item.id}, 1)"
+              aria-label="Increase quantity"
+            >+</button>
+
+            <button
+              class="remove-item"
+              onclick="removeItem(${item.id})"
+            >REMOVE</button>
+
           </div>
 
         </div>
-      `;
-    }).join("");
-  }
 
-  document.getElementById("cart-count").textContent = count;
-  document.getElementById("cart-total").textContent = money(total);
+      </div>
+    `;
+  }).join("");
+
+  $("subtotal").textContent = "Rs. " + money(total);
+
+  updateHeader();
 }
 
-// Open cart
+/* ==========================================
+   CART DRAWER
+========================================== */
+
 function openCart() {
-  cartDrawer.classList.add("open");
-  overlay.classList.add("show");
+  $("cart-drawer").classList.add("open");
+  $("drawer-overlay").classList.add("open");
+  document.body.classList.add("no-scroll");
 }
 
-// Close cart
 function closeCart() {
-  cartDrawer.classList.remove("open");
-  overlay.classList.remove("show");
+  $("cart-drawer").classList.remove("open");
+  $("drawer-overlay").classList.remove("open");
+  document.body.classList.remove("no-scroll");
 }
 
-// Wishlist
-function toggleWishlist(id) {
-  if (wishlist.includes(id)) {
-    wishlist = wishlist.filter(item => item !== id);
-  } else {
-    wishlist.push(id);
-  }
+$("bag-toggle").addEventListener("click", openCart);
+$("drawer-close").addEventListener("click", closeCart);
+$("drawer-overlay").addEventListener("click", closeCart);
 
-  document.getElementById("wish-count").textContent = wishlist.length;
+/* ==========================================
+   PRODUCT DETAILS
+========================================== */
 
-  renderProducts();
-}
-
-// Show wishlist products
-document.getElementById("wishlist-toggle").addEventListener("click", () => {
-  wishlistOnly = !wishlistOnly;
-
-  activeFilter = "All";
-  searchQuery = "";
-
-  document.getElementById("search-input").value = "";
-
-  document.querySelectorAll(".filter").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.filter === "All"
-    );
-  });
-
-  renderProducts();
-
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth"
-  });
-});
-
-// Product details
 function openProduct(id) {
   const product = products.find(p => p.id === id);
 
   if (!product) return;
 
-  document.getElementById("modal-body").innerHTML = `
+  $("modal-details").innerHTML = `
     <div class="modal-product">
 
       <img src="${product.image}" alt="${product.name}">
 
       <div>
-        <span class="product-category">${product.category}</span>
+
+        <span class="eyebrow">${product.category}</span>
 
         <h2>${product.name}</h2>
 
-        <div class="product-rating">${product.rating}</div>
+        <div class="product-rating">
+          ${product.rating}
+        </div>
 
-        <div class="product-price">
+        <div class="modal-price">
           Rs. ${money(product.price)}
         </div>
 
         <p>${product.description}</p>
 
-        <button class="primary-btn"
-          onclick="addToCart(${product.id}); closeModal()">
+        <button
+          class="button button-dark"
+          id="modal-add-button"
+        >
           ADD TO BAG ↗
         </button>
+
       </div>
 
     </div>
   `;
 
-  modal.classList.add("open");
+  $("product-modal").classList.add("open");
+  document.body.classList.add("no-scroll");
+
+  $("modal-add-button").addEventListener("click", () => {
+    closeProduct();
+    addToCart(id);
+  });
 }
 
-function closeModal() {
-  modal.classList.remove("open");
+function closeProduct() {
+  $("product-modal").classList.remove("open");
+
+  if (!$("cart-drawer").classList.contains("open")) {
+    document.body.classList.remove("no-scroll");
+  }
 }
 
-// Search
-document.getElementById("search-toggle").addEventListener("click", () => {
-  document.getElementById("search-bar").classList.toggle("show");
-  document.getElementById("search-input").focus();
+$("modal-close").addEventListener("click", closeProduct);
+
+$("product-modal").addEventListener("click", event => {
+  if (event.target === $("product-modal")) {
+    closeProduct();
+  }
 });
 
-document.getElementById("search-input").addEventListener("input", event => {
-  searchQuery = event.target.value.toLowerCase().trim();
-  wishlistOnly = false;
-  renderProducts();
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+$("menu-toggle").addEventListener("click", () => {
+  $("navigation").classList.toggle("open");
 });
 
-// Filters
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    wishlistOnly = false;
-
-    document.querySelectorAll(".filter").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    renderProducts();
-  });
-});
-
-// Category cards
-document.querySelectorAll(".category-card").forEach(button => {
-  button.addEventListener("click", () => {
-    activeFilter = button.dataset.category;
-    wishlistOnly = false;
-
-    document.querySelectorAll(".filter").forEach(btn => {
-      btn.classList.toggle(
-        "active",
-        btn.dataset.filter === activeFilter
-      );
-    });
-
-    renderProducts();
-
-    document.getElementById("products").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-});
-
-// Sort products
-document.getElementById("sort").addEventListener("change", renderProducts);
-
-// Cart events
-document.getElementById("cart-toggle").addEventListener("click", openCart);
-document.getElementById("cart-close").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
-
-// Modal events
-document.getElementById("modal-close").addEventListener("click", closeModal);
-
-modal.addEventListener("click", event => {
-  if (event.target === modal) closeModal();
-});
-
-// Mobile menu
-document.getElementById("menu-toggle").addEventListener("click", () => {
-  document.getElementById("nav").classList.toggle("open");
-});
-
-document.querySelectorAll(".nav a").forEach(link => {
+document.querySelectorAll(".navigation a").forEach(link => {
   link.addEventListener("click", () => {
-    document.getElementById("nav").classList.remove("open");
+    $("navigation").classList.remove("open");
   });
 });
 
-// WhatsApp checkout
-function checkout() {
-  if (cart.length === 0) {
-    alert("Your shopping bag is empty!");
+/* ==========================================
+   WHATSAPP CHECKOUT
+========================================== */
+
+$("checkout-button").addEventListener("click", () => {
+
+  if (!cart.length) {
+    alert("Your shopping bag is empty.");
     return;
   }
 
   if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    alert("Please set your correct WhatsApp number in script.js first.");
+    alert("Please enter your correct WhatsApp number in script.js.");
     return;
   }
 
   let total = 0;
 
-  let message = "Hello SHOPORA! I want to place an order.\n\n";
+  let message =
+    "Hello LUXORA!\n" +
+    "I would like to place the following order:\n\n";
 
   cart.forEach(item => {
     const product = products.find(p => p.id === item.id);
-    const subtotal = product.price * item.quantity;
 
-    total += subtotal;
+    if (!product) return;
+
+    const amount = product.price * item.quantity;
+    total += amount;
 
     message +=
-      `${product.name}\n` +
-      `Quantity: ${item.quantity}\n` +
-      `Price: Rs. ${money(subtotal)}\n\n`;
+      product.name + "\n" +
+      "Quantity: " + item.quantity + "\n" +
+      "Price: Rs. " + money(amount) + "\n\n";
   });
 
-  message += `Total: Rs. ${money(total)}\n\n`;
-  message += "Please confirm availability and delivery details.";
+  message += "TOTAL: Rs. " + money(total) + "\n\n";
+  message += "Please confirm my order and delivery details.";
 
-  const url =
+  const whatsappURL =
     "https://wa.me/" +
     WHATSAPP_NUMBER +
     "?text=" +
     encodeURIComponent(message);
 
-  window.open(url, "_blank", "noopener,noreferrer");
-}
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+});
 
-document.getElementById("checkout-btn").addEventListener("click", checkout);
+/* ==========================================
+   NEWSLETTER DEMO
+========================================== */
 
-// Initial website loading
+$("newsletter-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const email = $("newsletter-email").value.trim();
+
+  if (!email) return;
+
+  $("newsletter-message").textContent =
+    "Thank you for your interest in LUXORA.";
+
+  $("newsletter-form").reset();
+});
+
+/* ==========================================
+   INITIALIZE STORE
+========================================== */
+
 renderProducts();
 updateCart();
+updateHeader();
