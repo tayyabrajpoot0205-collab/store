@@ -4,34 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f6f1">
-
-  <title>LUXORA — The Art of Living Beautifully</title>
-  <meta name="description" content="Discover the LUXORA collection of luxury fashion, accessories and lifestyle essentials.">
+  <meta name="description" content="Discover luxury fashion and lifestyle at LUXORA.">
+  <title>LUXORA | Luxury Collection</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- Announcement -->
   <div class="announcement">
-    COMPLIMENTARY DELIVERY ON ORDERS ABOVE RS. 5,000
+    COMPLIMENTARY SHIPPING ON ORDERS ABOVE RS. 10,000
   </div>
 
-  <!-- Header -->
   <header class="site-header">
 
-    <button class="mobile-menu" id="menu-toggle" aria-label="Open menu">
-      <span></span>
-      <span></span>
+    <button class="mobile-menu" id="menu-toggle" aria-label="Menu">
+      <span></span><span></span>
     </button>
 
-    <a class="brand" href="#home">
+    <a href="#" class="brand">
       LUXORA<span>.</span>
       <small>THE ART OF LIVING</small>
     </a>
@@ -40,209 +35,179 @@
       <a href="#home">HOME</a>
       <a href="#collections">COLLECTIONS</a>
       <a href="#shop">SHOP</a>
-      <a href="#story">OUR STORY</a>
+      <a href="#about">OUR STORY</a>
     </nav>
 
     <div class="header-tools">
+
       <button class="tool-btn" id="search-toggle" aria-label="Search">
         <svg viewBox="0 0 24 24">
-          <circle cx="10.8" cy="10.8" r="6.8"/>
-          <path d="m16 16 5 5"/>
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 5 5"></path>
         </svg>
       </button>
 
       <button class="tool-btn" id="wishlist-toggle" aria-label="Wishlist">
         <svg viewBox="0 0 24 24">
-          <path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/>
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path>
         </svg>
         <span class="tool-count" id="wishlist-count">0</span>
       </button>
 
-      <button class="tool-btn bag-button" id="bag-toggle" aria-label="Shopping bag">
+      <button class="tool-btn" id="bag-toggle" aria-label="Shopping bag">
         <svg viewBox="0 0 24 24">
-          <path d="M5 8h14l1 13H4L5 8Z"/>
-          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          <path d="M5 8h14l1 13H4L5 8z"></path>
+          <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
         </svg>
         <span class="tool-count" id="bag-count">0</span>
       </button>
-    </div>
 
+    </div>
   </header>
 
-  <!-- Search panel -->
   <div class="search-panel" id="search-panel">
     <div class="search-inner">
-      <input id="search-input" type="search" placeholder="Search our collection..." autocomplete="off">
-      <button id="search-close" aria-label="Close search">✕</button>
+      <input id="search-input" type="search" placeholder="Search luxury products...">
+      <button id="search-close" aria-label="Close search">×</button>
     </div>
   </div>
 
   <main>
 
-    <!-- Hero -->
     <section class="hero" id="home">
 
       <div class="hero-copy">
-        <div class="eyebrow">
-          <span></span> THE NEW EDITION · 2026
-        </div>
+        <span class="eyebrow"><span></span> THE NEW STANDARD OF LUXURY</span>
 
         <h1>
-          The art of<br>
-          living <em>beautifully.</em>
+          Elegance is<br>
+          an <em>attitude.</em>
         </h1>
 
         <p>
-          Thoughtfully curated pieces. Timeless design.
-          An elevated expression of everyday luxury.
+          Discover a world of timeless sophistication.
+          Carefully selected pieces that make every
+          moment feel extraordinary.
         </p>
 
         <div class="hero-actions">
           <a href="#shop" class="button button-dark">
-            DISCOVER THE COLLECTION
-            <span>↗</span>
+            EXPLORE COLLECTION <span>↗</span>
           </a>
         </div>
 
         <div class="hero-bottom">
-          <span>01 / 03</span>
-          <span>TIMELESS · REFINED · DISTINCTIVE</span>
+          <span>TIMELESS DESIGN</span>
+          <span>CURATED WITH PURPOSE</span>
         </div>
       </div>
 
       <div class="hero-visual">
         <img
-          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85"
-          alt="Elegant boutique interior"
-          fetchpriority="high"
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=90"
+          alt="Luxury fashion boutique"
         >
 
+        <span class="hero-number">01 / 04</span>
+
         <div class="hero-caption">
-          <span>THE LUXORA EXPERIENCE</span>
-          <strong>Elegance in every detail.</strong>
+          <span>THE SIGNATURE EDIT</span>
+          <strong>Luxury, Reimagined.</strong>
         </div>
-
-        <div class="hero-number">L / 26</div>
       </div>
 
     </section>
 
-    <!-- Brand values -->
     <section class="brand-values">
-      <div>
-        <span>01</span>
-        <p>THOUGHTFULLY CURATED</p>
-      </div>
-      <div>
-        <span>02</span>
-        <p>TIMELESS DESIGN</p>
-      </div>
-      <div>
-        <span>03</span>
-        <p>QUALITY FIRST</p>
-      </div>
-      <div>
-        <span>04</span>
-        <p>MADE TO IMPRESS</p>
-      </div>
+
+      <div><span>✧</span><p>CURATED QUALITY</p></div>
+      <div><span>◇</span><p>TIMELESS STYLE</p></div>
+      <div><span>✦</span><p>PREMIUM SELECTION</p></div>
+      <div><span>♧</span><p>PERSONAL SERVICE</p></div>
+
     </section>
 
-    <!-- Collections -->
-    <section class="collections section" id="collections">
+    <section class="section" id="collections">
 
       <div class="section-intro">
         <div>
-          <span class="eyebrow">EXPLORE OUR WORLD</span>
-          <h2>Curated collections.</h2>
+          <span class="eyebrow">DISCOVER YOUR STYLE</span>
+          <h2>Our Collections</h2>
         </div>
 
         <p>
-          Discover the pieces that bring together
-          modern sophistication and timeless appeal.
+          A thoughtful selection of essentials
+          designed to complement your lifestyle.
         </p>
       </div>
 
       <div class="collection-grid">
 
-        <a href="#shop" class="collection-card" data-category="Fashion">
+        <article class="collection-card" data-category="Fashion">
           <div class="collection-image">
-            <img
-              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
-              alt="Luxury fashion collection"
-              loading="lazy"
-            >
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=85" alt="Fashion collection" loading="lazy">
           </div>
           <div class="collection-meta">
             <div>
-              <span>01 — PERSONAL STYLE</span>
+              <span>01 / STYLE</span>
               <h3>Fashion</h3>
             </div>
             <span class="circle-arrow">↗</span>
           </div>
-        </a>
+        </article>
 
-        <a href="#shop" class="collection-card" data-category="Accessories">
+        <article class="collection-card" data-category="Accessories">
           <div class="collection-image">
-            <img
-              src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85"
-              alt="Elegant handbag collection"
-              loading="lazy"
-            >
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=85" alt="Accessories collection" loading="lazy">
           </div>
           <div class="collection-meta">
             <div>
-              <span>02 — FINISHING TOUCHES</span>
+              <span>02 / DETAIL</span>
               <h3>Accessories</h3>
             </div>
             <span class="circle-arrow">↗</span>
           </div>
-        </a>
+        </article>
 
-        <a href="#shop" class="collection-card" data-category="Lifestyle">
+        <article class="collection-card" data-category="Lifestyle">
           <div class="collection-image">
-            <img
-              src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85"
-              alt="Lifestyle collection"
-              loading="lazy"
-            >
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800&q=85" alt="Lifestyle collection" loading="lazy">
           </div>
           <div class="collection-meta">
             <div>
-              <span>03 — EVERYDAY LIVING</span>
+              <span>03 / LIVING</span>
               <h3>Lifestyle</h3>
             </div>
             <span class="circle-arrow">↗</span>
           </div>
-        </a>
+        </article>
 
       </div>
-
     </section>
 
-    <!-- Shop -->
-    <section class="shop section" id="shop">
+    <section class="section shop" id="shop">
 
       <div class="shop-heading">
         <div>
           <span class="eyebrow">THE LUXORA SELECTION</span>
-          <h2>Pieces worth keeping.</h2>
-          <p>Exceptional finds for your everyday collection.</p>
+          <h2>Featured Pieces</h2>
+          <p>Exceptional details. Effortless elegance.</p>
         </div>
 
-        <span class="result-count" id="result-count"></span>
+        <span class="result-count" id="result-count">8 PIECES</span>
       </div>
 
       <div class="shop-toolbar">
 
         <div class="filter-list">
-          <button class="filter-btn active" data-category="All">ALL PIECES</button>
+          <button class="filter-btn active" data-category="All">ALL</button>
           <button class="filter-btn" data-category="Fashion">FASHION</button>
           <button class="filter-btn" data-category="Accessories">ACCESSORIES</button>
           <button class="filter-btn" data-category="Lifestyle">LIFESTYLE</button>
         </div>
 
         <select id="sort-select" aria-label="Sort products">
-          <option value="featured">FEATURED</option>
+          <option value="default">FEATURED</option>
           <option value="low">PRICE: LOW TO HIGH</option>
           <option value="high">PRICE: HIGH TO LOW</option>
           <option value="name">NAME: A TO Z</option>
@@ -253,87 +218,87 @@
       <div class="product-grid" id="product-grid"></div>
 
       <div class="shop-bottom">
-        <span>CURATED WITH INTENTION. CHOSEN WITH CARE.</span>
-        <button id="clear-filter">VIEW ALL PRODUCTS ↗</button>
+        <span>HANDPICKED FOR THE DISCERNING FEW</span>
+        <button id="clear-filter">RESET COLLECTION ↗</button>
       </div>
 
     </section>
 
-    <!-- Editorial -->
-    <section class="editorial" id="story">
+    <section class="editorial" id="about">
 
       <div class="editorial-image">
         <img
-          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"
-          alt="Elegant fashion editorial"
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&q=90"
+          alt="Luxury fashion editorial"
           loading="lazy"
         >
       </div>
 
       <div class="editorial-content">
-        <span class="eyebrow">BEYOND THE ORDINARY</span>
-        <h2>Less, but<br><em>better.</em></h2>
+
+        <span class="eyebrow">BEYOND ORDINARY</span>
+
+        <h2>
+          Less, but<br>
+          <em>better.</em>
+        </h2>
 
         <p>
-          We believe luxury is not about having more.
-          It is about choosing better, appreciating
-          the details and embracing pieces that
-          feel special every single day.
+          At LUXORA, luxury is more than appearance.
+          It is the feeling of finding something
+          truly special. Every collection is chosen
+          with attention to detail, quality and design.
         </p>
 
-        <a href="#shop" class="text-link">
-          EXPLORE OUR PHILOSOPHY ↗
-        </a>
+        <a href="#shop" class="text-link">DISCOVER OUR WORLD ↗</a>
 
         <div class="editorial-signature">
-          THE LUXORA WAY
+          L U X O R A
         </div>
+
       </div>
 
     </section>
 
-    <!-- Experience -->
-    <section class="experience section">
+    <section class="section experience">
 
       <div class="experience-heading">
-        <span class="eyebrow">THE DETAILS MATTER</span>
-        <h2>An elevated experience.</h2>
+        <span class="eyebrow">THE LUXORA PROMISE</span>
+        <h2>Every Detail Matters.</h2>
       </div>
 
       <div class="experience-grid">
 
         <article>
-          <span class="experience-icon">01</span>
-          <h3>Carefully Selected</h3>
-          <p>Every piece is presented with attention to style and detail.</p>
+          <span class="experience-icon">✧</span>
+          <h3>Curated Selection</h3>
+          <p>Carefully selected pieces that reflect quality and timeless style.</p>
         </article>
 
         <article>
-          <span class="experience-icon">02</span>
-          <h3>Effortless Shopping</h3>
-          <p>A refined shopping experience designed around simplicity.</p>
-        </article>
-
-        <article>
-          <span class="experience-icon">03</span>
+          <span class="experience-icon">◇</span>
           <h3>Personal Service</h3>
-          <p>Get in touch with our team for assistance with your order.</p>
+          <p>A simple and personal shopping experience from beginning to end.</p>
+        </article>
+
+        <article>
+          <span class="experience-icon">✦</span>
+          <h3>Made to Impress</h3>
+          <p>Beautiful details and elegant designs for every occasion.</p>
         </article>
 
       </div>
-
     </section>
 
-    <!-- Newsletter -->
     <section class="newsletter">
 
       <span class="eyebrow">A NOTE FROM LUXORA</span>
 
-      <h2>Stay in the know.</h2>
+      <h2>Stay in the Know.</h2>
 
       <p>
-        Be the first to discover new collections
-        and thoughtfully selected arrivals.
+        Receive exclusive collection updates,
+        new arrivals and a little inspiration.
       </p>
 
       <form id="newsletter-form">
@@ -343,30 +308,28 @@
           placeholder="Your email address"
           required
         >
-        <button type="submit">JOIN US ↗</button>
+        <button type="submit">SUBSCRIBE ↗</button>
       </form>
 
-      <span id="newsletter-message" aria-live="polite"></span>
+      <span id="newsletter-message"></span>
 
     </section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
 
     <div class="footer-main">
 
       <div class="footer-brand">
-        <a href="#home" class="brand footer-logo">
+        <a href="#" class="brand footer-logo">
           LUXORA<span>.</span>
           <small>THE ART OF LIVING</small>
         </a>
 
         <p>
-          A thoughtful approach to modern luxury.
-          Discover a collection that speaks through
-          simplicity and detail.
+          A destination for timeless elegance,
+          refined essentials and exceptional style.
         </p>
       </div>
 
@@ -374,70 +337,78 @@
         <h4>EXPLORE</h4>
         <a href="#home">Home</a>
         <a href="#collections">Collections</a>
-        <a href="#shop">Shop All</a>
-        <a href="#story">Our Story</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">Our Story</a>
       </div>
 
       <div class="footer-links">
-        <h4>ASSISTANCE</h4>
-        <a href="#footer-contact">Contact</a>
-        <a href="#footer-contact">Shipping</a>
-        <a href="#footer-contact">Returns</a>
-        <a href="#footer-contact">FAQs</a>
+        <h4>INFORMATION</h4>
+        <a href="#about">About Us</a>
+        <a href="#shop">New Arrivals</a>
+        <a href="#about">Our Promise</a>
       </div>
 
-      <div class="footer-contact" id="footer-contact">
-        <h4>LET'S CONNECT</h4>
-        <p>For orders and enquiries:</p>
-        <a href="mailto:hello@luxora.example">hello@luxora.example</a>
+      <div class="footer-contact">
+        <h4>GET IN TOUCH</h4>
+        <p>We would love to hear from you.</p>
+        <a href="mailto:hello@luxora.com">hello@luxora.com</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
       <span>© 2026 LUXORA. ALL RIGHTS RESERVED.</span>
-      <span>CRAFTED FOR THE LOVE OF BEAUTIFUL THINGS.</span>
+      <span>DESIGNED WITH ELEGANCE.</span>
     </div>
 
   </footer>
 
-  <!-- Overlay -->
+  <!-- SHOPPING CART -->
+
   <div class="drawer-overlay" id="drawer-overlay"></div>
 
-  <!-- Shopping drawer -->
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag">
+  <aside class="cart-drawer" id="cart-drawer">
 
     <div class="drawer-header">
       <div>
         <span class="eyebrow">YOUR SELECTION</span>
-        <h2>Shopping bag</h2>
+        <h2>Shopping Bag</h2>
       </div>
-      <button id="drawer-close" class="close-button" aria-label="Close cart">×</button>
+
+      <button class="close-button" id="drawer-close">×</button>
     </div>
 
     <div class="cart-content" id="cart-content"></div>
 
     <div class="drawer-footer">
+
       <div class="subtotal">
         <span>SUBTOTAL</span>
         <strong id="subtotal">Rs. 0</strong>
       </div>
 
-      <p>Shipping and taxes calculated separately.</p>
+      <p>Shipping calculated separately.</p>
 
-      <button id="checkout-button" class="button button-dark checkout-button">
-        PROCEED TO CHECKOUT ↗
+      <button class="button button-dark checkout-button" id="checkout-button">
+        CHECKOUT VIA WHATSAPP ↗
       </button>
+
     </div>
 
   </aside>
 
-  <!-- Product details -->
+  <!-- PRODUCT DETAILS -->
+
   <div class="product-modal" id="product-modal">
+
     <div class="modal-panel">
-      <button id="modal-close" class="close-button modal-close" aria-label="Close">×</button>
+
+      <button class="close-button modal-close" id="modal-close">×</button>
+
       <div id="modal-details"></div>
+
     </div>
+
   </div>
 
   <script src="script.js"></script>
