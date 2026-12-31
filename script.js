@@ -1,13 +1,8 @@
 
-/* ==========================================
-   LUXORA - LUXURY ECOMMERCE STORE
-========================================== */
-
-// Change this to your own WhatsApp number.
-// Country code + phone number, without + or spaces.
 const WHATSAPP_NUMBER = "923001234567";
 
-// Product catalogue
+/* PRODUCTS */
+
 const products = [
   {
     id: 1,
@@ -99,9 +94,7 @@ const products = [
   }
 ];
 
-/* ==========================================
-   STATE AND STORAGE
-========================================== */
+/* STORAGE */
 
 function readStorage(key, fallback) {
   try {
@@ -119,50 +112,55 @@ let activeCategory = "All";
 let searchQuery = "";
 let wishlistMode = false;
 
-function saveState() {
-  localStorage.setItem("luxora_cart", JSON.stringify(cart));
-  localStorage.setItem("luxora_wishlist", JSON.stringify(wishlist));
-}
+const $ = id => document.getElementById(id);
 
 function money(value) {
   return Number(value).toLocaleString("en-PK");
 }
 
-const $ = id => document.getElementById(id);
+function saveState() {
+  localStorage.setItem("luxora_cart", JSON.stringify(cart));
+  localStorage.setItem("luxora_wishlist", JSON.stringify(wishlist));
+}
 
-/* ==========================================
-   PRODUCT RENDERING
-========================================== */
+/* PRODUCT DISPLAY */
 
 function renderProducts() {
+
   let visible = products.filter(product => {
+
     const categoryMatch =
       activeCategory === "All" ||
       product.category === activeCategory;
 
     const searchMatch =
       (product.name + " " + product.category)
-      .toLowerCase()
-      .includes(searchQuery);
+        .toLowerCase()
+        .includes(searchQuery);
 
     const wishlistMatch =
-      !wishlistMode || wishlist.includes(product.id);
+      !wishlistMode ||
+      wishlist.includes(product.id);
 
     return categoryMatch && searchMatch && wishlistMatch;
+
   });
 
   const sorting = $("sort-select").value;
 
   if (sorting === "low") {
     visible.sort((a, b) => a.price - b.price);
-  } else if (sorting === "high") {
+  }
+
+  if (sorting === "high") {
     visible.sort((a, b) => b.price - a.price);
-  } else if (sorting === "name") {
+  }
+
+  if (sorting === "name") {
     visible.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  $("result-count").textContent =
-    `${visible.length} PIECES`;
+  $("result-count").textContent = `${visible.length} PIECES`;
 
   if (!visible.length) {
     $("product-grid").innerHTML =
@@ -171,6 +169,7 @@ function renderProducts() {
   }
 
   $("product-grid").innerHTML = visible.map(product => {
+
     const selected = wishlist.includes(product.id);
 
     return `
@@ -179,11 +178,9 @@ function renderProducts() {
         <div class="product-media"
           onclick="openProduct(${product.id})">
 
-          <img
-            src="${product.image}"
+          <img src="${product.image}"
             alt="${product.name}"
-            loading="lazy"
-          >
+            loading="lazy">
 
           <span class="product-label">
             ${product.badge}
@@ -192,15 +189,13 @@ function renderProducts() {
           <button
             class="wishlist-button ${selected ? "active" : ""}"
             onclick="event.stopPropagation(); toggleWishlist(${product.id})"
-            aria-label="Toggle wishlist"
-          >
+            aria-label="Toggle wishlist">
             ${selected ? "♥" : "♡"}
           </button>
 
           <button
             class="quick-add"
-            onclick="event.stopPropagation(); addToCart(${product.id})"
-          >
+            onclick="event.stopPropagation(); addToCart(${product.id})">
             ADD TO BAG +
           </button>
 
@@ -208,9 +203,7 @@ function renderProducts() {
 
         <div class="product-info">
 
-          <span class="product-category">
-            ${product.category}
-          </span>
+          <span class="product-category">${product.category}</span>
 
           <h3>${product.name}</h3>
 
@@ -221,9 +214,7 @@ function renderProducts() {
               <del>Rs. ${money(product.oldPrice)}</del>
             </div>
 
-            <span class="product-rating">
-              ${product.rating}
-            </span>
+            <span class="product-rating">${product.rating}</span>
 
           </div>
 
@@ -231,61 +222,69 @@ function renderProducts() {
 
       </article>
     `;
+
   }).join("");
+
 }
 
-/* ==========================================
-   SHOP FILTERS
-========================================== */
+/* FILTER */
 
 function selectCategory(category) {
+
   activeCategory = category;
   wishlistMode = false;
 
   document.querySelectorAll(".filter-btn").forEach(button => {
+
     button.classList.toggle(
       "active",
       button.dataset.category === category
     );
+
   });
 
   renderProducts();
+
 }
 
 document.querySelectorAll(".filter-btn").forEach(button => {
+
   button.addEventListener("click", () => {
     selectCategory(button.dataset.category);
   });
+
 });
 
 document.querySelectorAll(".collection-card").forEach(card => {
+
   card.addEventListener("click", () => {
     selectCategory(card.dataset.category);
+    $("shop").scrollIntoView({ behavior: "smooth" });
   });
+
 });
 
 $("sort-select").addEventListener("change", renderProducts);
 
 $("clear-filter").addEventListener("click", () => {
-  activeCategory = "All";
-  searchQuery = "";
-  wishlistMode = false;
 
+  searchQuery = "";
   $("search-input").value = "";
 
   selectCategory("All");
+
 });
 
-/* ==========================================
-   SEARCH
-========================================== */
+/* SEARCH */
 
 $("search-toggle").addEventListener("click", () => {
+
   $("search-panel").classList.toggle("open");
 
   if ($("search-panel").classList.contains("open")) {
     $("search-input").focus();
   }
+
 });
 
 $("search-close").addEventListener("click", () => {
@@ -293,21 +292,18 @@ $("search-close").addEventListener("click", () => {
 });
 
 $("search-input").addEventListener("input", event => {
+
   searchQuery = event.target.value.toLowerCase().trim();
   wishlistMode = false;
+
   renderProducts();
 
-  $("shop").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
 });
 
-/* ==========================================
-   WISHLIST
-========================================== */
+/* WISHLIST */
 
 function toggleWishlist(id) {
+
   if (wishlist.includes(id)) {
     wishlist = wishlist.filter(item => item !== id);
   } else {
@@ -317,9 +313,11 @@ function toggleWishlist(id) {
   saveState();
   updateHeader();
   renderProducts();
+
 }
 
 $("wishlist-toggle").addEventListener("click", () => {
+
   wishlistMode = !wishlistMode;
 
   activeCategory = "All";
@@ -331,30 +329,29 @@ $("wishlist-toggle").addEventListener("click", () => {
   renderProducts();
 
   $("shop").scrollIntoView({ behavior: "smooth" });
+
 });
 
-/* ==========================================
-   SHOPPING CART
-========================================== */
+/* CART */
 
 function addToCart(id) {
+
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
-    existing.quantity += 1;
+    existing.quantity++;
   } else {
-    cart.push({
-      id,
-      quantity: 1
-    });
+    cart.push({ id, quantity: 1 });
   }
 
   saveState();
   updateCart();
   openCart();
+
 }
 
 function changeQuantity(id, amount) {
+
   const item = cart.find(item => item.id === id);
 
   if (!item) return;
@@ -367,15 +364,20 @@ function changeQuantity(id, amount) {
 
   saveState();
   updateCart();
+
 }
 
 function removeItem(id) {
+
   cart = cart.filter(item => item.id !== id);
+
   saveState();
   updateCart();
+
 }
 
 function updateHeader() {
+
   const count = cart.reduce(
     (sum, item) => sum + item.quantity,
     0
@@ -383,12 +385,15 @@ function updateHeader() {
 
   $("bag-count").textContent = count;
   $("wishlist-count").textContent = wishlist.length;
+
 }
 
 function updateCart() {
+
   const content = $("cart-content");
 
   if (!cart.length) {
+
     content.innerHTML = `
       <div class="empty-cart">
         Your bag is waiting<br>
@@ -397,18 +402,22 @@ function updateCart() {
     `;
 
     $("subtotal").textContent = "Rs. 0";
+
     updateHeader();
     return;
+
   }
 
   let total = 0;
 
   content.innerHTML = cart.map(item => {
+
     const product = products.find(p => p.id === item.id);
 
     if (!product) return "";
 
     const lineTotal = product.price * item.quantity;
+
     total += lineTotal;
 
     return `
@@ -426,22 +435,16 @@ function updateCart() {
 
           <div class="cart-controls">
 
-            <button
-              onclick="changeQuantity(${item.id}, -1)"
-              aria-label="Decrease quantity"
-            >−</button>
+            <button onclick="changeQuantity(${item.id}, -1)">−</button>
 
             <span>${item.quantity}</span>
 
-            <button
-              onclick="changeQuantity(${item.id}, 1)"
-              aria-label="Increase quantity"
-            >+</button>
+            <button onclick="changeQuantity(${item.id}, 1)">+</button>
 
-            <button
-              class="remove-item"
-              onclick="removeItem(${item.id})"
-            >REMOVE</button>
+            <button class="remove-item"
+              onclick="removeItem(${item.id})">
+              REMOVE
+            </button>
 
           </div>
 
@@ -449,43 +452,49 @@ function updateCart() {
 
       </div>
     `;
+
   }).join("");
 
   $("subtotal").textContent = "Rs. " + money(total);
 
   updateHeader();
+
 }
 
-/* ==========================================
-   CART DRAWER
-========================================== */
+/* DRAWER */
 
 function openCart() {
+
   $("cart-drawer").classList.add("open");
   $("drawer-overlay").classList.add("open");
+
   document.body.classList.add("no-scroll");
+
 }
 
 function closeCart() {
+
   $("cart-drawer").classList.remove("open");
   $("drawer-overlay").classList.remove("open");
+
   document.body.classList.remove("no-scroll");
+
 }
 
 $("bag-toggle").addEventListener("click", openCart);
 $("drawer-close").addEventListener("click", closeCart);
 $("drawer-overlay").addEventListener("click", closeCart);
 
-/* ==========================================
-   PRODUCT DETAILS
-========================================== */
+/* PRODUCT DETAILS */
 
 function openProduct(id) {
+
   const product = products.find(p => p.id === id);
 
   if (!product) return;
 
   $("modal-details").innerHTML = `
+
     <div class="modal-product">
 
       <img src="${product.image}" alt="${product.name}">
@@ -496,9 +505,7 @@ function openProduct(id) {
 
         <h2>${product.name}</h2>
 
-        <div class="product-rating">
-          ${product.rating}
-        </div>
+        <div class="product-rating">${product.rating}</div>
 
         <div class="modal-price">
           Rs. ${money(product.price)}
@@ -506,60 +513,63 @@ function openProduct(id) {
 
         <p>${product.description}</p>
 
-        <button
-          class="button button-dark"
-          id="modal-add-button"
-        >
+        <button class="button button-dark" id="modal-add-button">
           ADD TO BAG ↗
         </button>
 
       </div>
 
     </div>
+
   `;
 
   $("product-modal").classList.add("open");
   document.body.classList.add("no-scroll");
 
   $("modal-add-button").addEventListener("click", () => {
+
     closeProduct();
     addToCart(id);
+
   });
+
 }
 
 function closeProduct() {
+
   $("product-modal").classList.remove("open");
 
   if (!$("cart-drawer").classList.contains("open")) {
     document.body.classList.remove("no-scroll");
   }
+
 }
 
 $("modal-close").addEventListener("click", closeProduct);
 
 $("product-modal").addEventListener("click", event => {
+
   if (event.target === $("product-modal")) {
     closeProduct();
   }
+
 });
 
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
+/* MOBILE MENU */
 
 $("menu-toggle").addEventListener("click", () => {
   $("navigation").classList.toggle("open");
 });
 
 document.querySelectorAll(".navigation a").forEach(link => {
+
   link.addEventListener("click", () => {
     $("navigation").classList.remove("open");
   });
+
 });
 
-/* ==========================================
-   WHATSAPP CHECKOUT
-========================================== */
+/* WHATSAPP CHECKOUT */
 
 $("checkout-button").addEventListener("click", () => {
 
@@ -580,21 +590,25 @@ $("checkout-button").addEventListener("click", () => {
     "I would like to place the following order:\n\n";
 
   cart.forEach(item => {
+
     const product = products.find(p => p.id === item.id);
 
     if (!product) return;
 
     const amount = product.price * item.quantity;
+
     total += amount;
 
     message +=
       product.name + "\n" +
       "Quantity: " + item.quantity + "\n" +
       "Price: Rs. " + money(amount) + "\n\n";
+
   });
 
-  message += "TOTAL: Rs. " + money(total) + "\n\n";
-  message += "Please confirm my order and delivery details.";
+  message +=
+    "TOTAL: Rs. " + money(total) + "\n\n" +
+    "Please confirm my order and delivery details.";
 
   const whatsappURL =
     "https://wa.me/" +
@@ -603,13 +617,13 @@ $("checkout-button").addEventListener("click", () => {
     encodeURIComponent(message);
 
   window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
 });
 
-/* ==========================================
-   NEWSLETTER DEMO
-========================================== */
+/* NEWSLETTER */
 
 $("newsletter-form").addEventListener("submit", event => {
+
   event.preventDefault();
 
   const email = $("newsletter-email").value.trim();
@@ -620,11 +634,26 @@ $("newsletter-form").addEventListener("submit", event => {
     "Thank you for your interest in LUXORA.";
 
   $("newsletter-form").reset();
+
 });
 
-/* ==========================================
-   INITIALIZE STORE
-========================================== */
+/* KEYBOARD */
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+
+    closeCart();
+    closeProduct();
+
+    $("search-panel").classList.remove("open");
+    $("navigation").classList.remove("open");
+
+  }
+
+});
+
+/* INITIALIZE */
 
 renderProducts();
 updateCart();
